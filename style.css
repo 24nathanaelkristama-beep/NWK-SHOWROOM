@@ -1,0 +1,398 @@
+/* --- Variabel CSS Global --- */
+:root {
+    --warna-utama: #1a1a1a; /* Hitam pekat */
+    --warna-sekunder: #FF0033; /* Merah neon/terang */
+    --warna-aksen: #CCCCCC; /* Abu-abu metalik */
+    --warna-teks: #f0f0f0; /* Teks terang */
+    --warna-latar: #000000; /* Latar belakang gelap */
+    --font-judul: 'Montserrat', sans-serif; 
+    --font-teks: 'Roboto', sans-serif; 
+}
+
+/* Import Font dari Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto:wght@400;500;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    outline: none;
+    border: none;
+    transition: all .3s ease;
+}
+
+html {
+    font-size: 62.5%; /* 1rem = 10px */
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    background: var(--warna-latar);
+    font-family: var(--font-teks);
+    color: var(--warna-teks);
+}
+
+section {
+    padding: 6rem 9%;
+}
+
+.heading-section {
+    text-align: center;
+    font-size: 4.5rem;
+    color: var(--warna-sekunder);
+    margin-bottom: 5rem;
+    text-transform: uppercase;
+    font-family: var(--font-judul);
+    text-shadow: 0 0 1rem rgba(255, 0, 51, 0.4);
+}
+
+/* --- Tombol Aksi Umum --- */
+.tombol-cta, .tombol-beli {
+    display: inline-block;
+    padding: 1.5rem 4rem;
+    font-size: 1.8rem;
+    color: var(--warna-latar);
+    background: var(--warna-sekunder);
+    border-radius: .5rem;
+    cursor: pointer;
+    margin-top: 2rem;
+    font-weight: 700;
+    border: .2rem solid var(--warna-sekunder);
+}
+
+.tombol-cta:hover, .tombol-beli:hover {
+    letter-spacing: .1rem;
+    background: transparent;
+    color: var(--warna-sekunder);
+    box-shadow: 0 0 1.5rem rgba(255, 0, 51, 0.6);
+}
+
+/* --- HEADER & NAVIGASI --- */
+.header {
+    position: sticky;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: var(--warna-utama);
+    box-shadow: 0 .5rem 2rem rgba(255, 0, 51, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 9%;
+}
+
+.header .logo {
+    font-size: 3.2rem;
+    font-weight: bold;
+    color: var(--warna-sekunder);
+    font-family: var(--font-judul);
+    text-shadow: 0 0 .5rem rgba(255, 0, 51, 0.8);
+}
+
+.header .navbar a {
+    font-size: 1.8rem;
+    margin: 0 1.5rem;
+    color: var(--warna-aksen);
+}
+
+.header .navbar a:hover {
+    color: var(--warna-sekunder);
+}
+
+.header .icons div {
+    font-size: 2.8rem;
+    margin-left: 2rem;
+    color: var(--warna-aksen);
+    cursor: pointer;
+}
+
+.header .icons div:hover {
+    color: var(--warna-sekunder);
+}
+
+#menu-btn {
+    display: none; 
+}
+
+/* --- BAGIAN BERANDA (HERO) --- */
+.beranda {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    /* Placeholder gambar mobil sport dengan latar belakang gelap/futuristik */
+    background: url('https://images.unsplash.com/photo-1541348227976-5d6a2a095696?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzODUwMzF8MHwxfHNlYXJjaHw0fHxyZWQlMjBzcG9ydHMlMjBjYXIlMjBkYXJrfGVufDB8fHx8MTY5NTk4MjIyMA&ixlib=rb-4.0.3&q=80&w=1600') no-repeat;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    text-align: center;
+    /* Animasi Latar Belakang - membuat latar belakang terasa bergerak perlahan */
+    animation: panBackground 60s infinite alternate linear;
+}
+
+@keyframes panBackground {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+
+.beranda::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.6); 
+}
+
+.beranda .konten-utama {
+    position: relative;
+    z-index: 10;
+    max-width: 90rem;
+    margin: 0 auto;
+    color: white;
+}
+
+.beranda .judul-utama {
+    font-size: 8rem;
+    font-family: var(--font-judul);
+    line-height: 1.1;
+    text-shadow: 0 0 1.5rem rgba(255, 0, 51, 0.8);
+}
+
+.beranda .sub-judul {
+    font-size: 2.5rem;
+    font-weight: 500;
+    margin: 2rem 0 3rem;
+    color: var(--warna-aksen);
+}
+
+/* --- BAGIAN KATALOG (GRID) --- */
+.kontainer-produk {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(35rem, 1fr));
+    gap: 4rem;
+}
+
+.kartu-produk {
+    background: var(--warna-utama);
+    border-radius: 1rem;
+    box-shadow: 0 1rem 3rem rgba(0,0,0,.3);
+    text-align: center;
+    padding: 3rem;
+    border: .1rem solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    position: relative;
+}
+
+/* Animasi Hover (Lift & Shadow) */
+.kartu-produk.animasi-lift:hover {
+    transform: translateY(-1.5rem);
+    box-shadow: 0 2rem 4rem rgba(255, 0, 51, 0.3);
+}
+
+.gambar-produk img {
+    height: 30rem;
+    width: 100%;
+    object-fit: cover;
+    border-radius: .8rem;
+    margin-bottom: 2rem;
+    border: .1rem solid var(--warna-sekunder);
+}
+
+.kartu-produk h3 {
+    font-size: 3rem;
+    color: var(--warna-sekunder);
+    margin-bottom: 1rem;
+    font-family: var(--font-judul);
+}
+
+.kartu-produk p {
+    font-size: 1.7rem;
+    color: var(--warna-aksen);
+    padding: 0 1rem 1.5rem;
+}
+
+.kartu-produk .harga {
+    font-size: 2.8rem;
+    color: white;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 .5rem var(--warna-sekunder);
+}
+
+/* --- BAGIAN FITUR KEUNGGULAN --- */
+.kontainer-fitur {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+}
+
+.box-fitur {
+    background: var(--warna-utama);
+    flex: 1 1 30rem;
+    padding: 4rem 2rem;
+    text-align: center;
+    border-radius: 1rem;
+    border-bottom: .4rem solid var(--warna-sekunder);
+}
+
+.box-fitur i {
+    font-size: 5rem;
+    color: var(--warna-sekunder);
+    margin-bottom: 1.5rem;
+}
+
+.box-fitur h3 {
+    font-size: 2.5rem;
+    color: var(--warna-aksen);
+    margin-bottom: 1rem;
+}
+
+.box-fitur p {
+    font-size: 1.6rem;
+    color: #999;
+}
+
+
+/* --- FOOTER --- */
+.footer {
+    background: var(--warna-utama);
+    padding: 5rem 9%;
+    border-top: .1rem solid rgba(255, 0, 51, 0.2);
+}
+
+.footer .box-kontainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(28rem, 1fr));
+    gap: 3rem;
+}
+
+.footer .box-kontainer .box h3 {
+    font-size: 2.5rem;
+    color: var(--warna-sekunder);
+    padding: 1.5rem 0;
+    font-family: var(--font-judul);
+}
+
+.footer .box-kontainer .box p, .footer .box-kontainer .box a {
+    font-size: 1.6rem;
+    color: var(--warna-aksen);
+    padding: 1rem 0;
+    display: block;
+}
+
+.footer .box-kontainer .box a:hover {
+    color: white;
+    padding-left: .5rem;
+}
+
+.footer .box-kontainer .box .social-links a {
+    display: inline-block;
+    height: 4rem;
+    width: 4rem;
+    line-height: 4rem;
+    text-align: center;
+    background: var(--warna-sekunder);
+    color: var(--warna-latar);
+    border-radius: .5rem;
+    margin-right: 1rem;
+    margin-top: 1rem;
+}
+
+.footer .kredit {
+    text-align: center;
+    font-size: 1.6rem;
+    padding: 3rem 1rem 0;
+    margin-top: 3rem;
+    border-top: .1rem solid rgba(255, 0, 51, 0.2);
+    color: var(--warna-aksen);
+}
+
+/* --- RESPONSIVE DESIGN (Media Queries) --- */
+
+/* Tablet (Kurang dari 991px) */
+@media (max-width: 991px) {
+    html {
+        font-size: 55%;
+    }
+    .header {
+        padding: 1.5rem 2rem;
+    }
+    section {
+        padding: 4rem 2rem;
+    }
+    .beranda .judul-utama {
+        font-size: 6rem;
+    }
+}
+
+/* Mobile (Kurang dari 768px) */
+@media (max-width: 768px) {
+    #menu-btn {
+        display: inline-block; 
+    }
+
+    .header .navbar {
+        position: absolute;
+        top: 100%; right: -100%; 
+        background: var(--warna-utama);
+        width: 30rem;
+        height: 100vh;
+        box-shadow: 0 .5rem 2rem rgba(0,0,0,.5);
+    }
+
+    .header .navbar.active {
+        right: 0; 
+    }
+
+    .header .navbar a {
+        display: block;
+        margin: 1.5rem 2.5rem;
+        padding: 1.5rem;
+        font-size: 2.2rem;
+        border-bottom: .1rem solid rgba(255, 0, 51, 0.2);
+    }
+
+    /* PENGATURAN SPESIFIK MOBILE UNTUK TOMBOL BELI SEKARANG */
+    .kartu-produk .tombol-beli {
+        display: block;
+        width: 100%;
+        padding: 1.8rem;
+        font-size: 2rem;
+        background: var(--warna-sekunder); 
+        color: var(--warna-latar);
+        text-transform: uppercase;
+        font-weight: 800;
+        margin-top: 2.5rem;
+        /* Animasi Pulsing untuk CTA di Mobile */
+        animation: pulse-cta 1.5s infinite; 
+    }
+
+    .kartu-produk .tombol-beli:hover {
+        background: var(--warna-sekunder); /* Tetap merah di hover */
+        box-shadow: 0 0 0 10px rgba(255, 0, 51, 0);
+    }
+    
+    .footer .box-kontainer {
+        grid-template-columns: 1fr;
+    }
+    
+    .kontainer-fitur {
+        gap: 2rem;
+    }
+}
+
+/* Animasi Detak (Pulse) untuk Tombol Beli Sekarang di Mobile */
+@keyframes pulse-cta {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(255, 0, 51, 0.4);
+    }
+    70% {
+        transform: scale(1.03);
+        box-shadow: 0 0 0 10px rgba(255, 0, 51, 0);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
